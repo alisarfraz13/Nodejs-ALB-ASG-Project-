@@ -1,0 +1,39 @@
+{{>header}}
+{{>nav}}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">✏️ Update Student</h4>
+                </div>
+
+                <div class="card-body">
+                    {{#supplier}}
+                    <form action="/supplier-update" method="POST">
+                        <input type="hidden" name="id" value="{{id}}">
+                        {{>supplier-form-fields}}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Update
+                            </button>
+
+                            <form action="/supplier-remove/{{id}}" method="POST">
+                                <button type="submit" class="btn btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </form>
+                    {{/supplier}}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{{>footer}}

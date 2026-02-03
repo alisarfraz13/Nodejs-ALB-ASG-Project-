@@ -1,0 +1,44 @@
+{{>header}}
+{{>nav}}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🎓 Students</h2>
+        <a href="/supplier-add" class="btn btn-success">
+            + Add Student
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="thead-light">
+                <tr>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {{#students}}
+                <tr>
+                    <td class="font-weight-bold">{{name}}</td>
+                    <td>{{city}}</td>
+                    <td>{{email}}</td>
+                    <td>{{phone}}</td>
+                    <td>
+                        <a href="/supplier-update/{{id}}" class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                {{/students}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{>footer}}
